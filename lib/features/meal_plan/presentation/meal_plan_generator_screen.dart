@@ -8,6 +8,7 @@ import '../../../core/widgets/primary_button.dart';
 import '../models/meal_plan_preferences.dart';
 import '../providers/meal_plan_provider.dart';
 import 'widgets/excluded_ingredients_field.dart';
+import 'widgets/meal_plan_result.dart';
 import 'widgets/preference_picker.dart';
 
 /// Meal Plan Generator tab (deck p. 113 §01): the user picks diet, days,
@@ -140,8 +141,8 @@ class _MealPlanGeneratorScreenState
             ],
           ),
         );
-      case MealPlanSuccess():
-        return const SizedBox.shrink(); // result view comes next feature
+      case MealPlanSuccess(:final plan):
+        return MealPlanResult(plan: plan);
     }
   }
 }
