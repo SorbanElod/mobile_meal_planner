@@ -6,6 +6,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../favorites/presentation/favorites_screen.dart';
+import '../../meal_plan/presentation/meal_plan_generator_screen.dart';
 import '../../recipes/data/recipe_repository.dart';
 import '../../recipes/models/recipe.dart';
 import '../../recipes/presentation/recipe_card.dart';
@@ -44,9 +45,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     );
   }
 
-  /// Tab 0 = Home, tab 4 = Favorites; the other tabs are placeholders.
+  /// Tab 0 = Home, tab 1 = Meal Plan, tab 4 = Favorites; the other tabs are placeholders.
   Widget _buildBody(AsyncValue<RecipesResult> recipesAsync) {
     if (_selectedTabIndex == 4) return const FavoritesScreen();
+    if (_selectedTabIndex == 1) return const MealPlanGeneratorScreen();
     if (_selectedTabIndex != 0) {
       return const Center(child: Text('Coming soon'));
     }
