@@ -65,3 +65,10 @@ class CancelledException extends AppException {
 class UnknownException extends AppException {
   UnknownException(String detail) : super('Something went wrong. ($detail)');
 }
+
+/// A response that parsed fine but does not satisfy the app's rules
+/// (deck p. 68: business validation, e.g. a generated plan violating the
+/// requested diet). Carries the concrete problems so the UI can explain.
+class ValidationException extends AppException {
+  const ValidationException(super.userMessage);
+}
